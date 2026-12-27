@@ -1,19 +1,19 @@
 {
   "assets": [
     {
-      "file_name": "KCL-CE-2.15.12-kcl.1-x64.zip",
+      "file_name": "KCL-CE-2.15.12-kcl.2-x64.zip",
       "version": {
         "name": "2.15.12",
-        "code": 618,
+        "code": 619,
         "channel": "stable"
       },
-      "upd_time": "2026-12-27 05:16:25",
+      "upd_time": "2026-12-27 05:35:41",
       "downloads": [
-        "https://github.com/ETQWFD/KCL-CE/releases/download/v2.15.12-kcl.1/KCL-CE-2.15.12-kcl.1-x64.zip"
+        "https://github.com/ETQWFD/KCL-CE/releases/download/v2.15.12-kcl.2/KCL-CE-2.15.12-kcl.2-x64.zip"
       ],
       "patches": [],
-      "sha256": "472d2c0198ed92a2ca609e483dd5044e32fbf19fd94a79ea57d863d99f507b80",
-      "changelog": "KCL CE 2.15.12-kcl.1：修复 Wine/精简系统点同意后白屏崩溃；品牌改 KCL；内置正版登录与下载解锁"
+      "sha256": "08ed7a9b8ca263b6644c1c05666b3f041d33beb42181658cc69bffd25cb0ddae",
+      "changelog": "KCL CE 2.15.12-kcl.2：修复 Wine/精简系统点同意后白屏崩溃；品牌改 KCL；内置正版登录与下载解锁"
     }
   ]
 }
