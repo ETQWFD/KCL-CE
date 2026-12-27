@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Input;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
@@ -15,6 +15,7 @@ public partial class PageLoginProfileSkin
         // Handles
         PanData.MouseEnter += ShowPanel;
         PanData.MouseLeave += HidePanel;
+        BtnSkin3D.Click += BtnSkin3D_Click;
         BtnSkin.Click += BtnSkin_Click;
         BtnEdit.Click += BtnEdit_Click;
         BtnSelect.Click += ChangeProfile;
@@ -72,6 +73,12 @@ public partial class PageLoginProfileSkin
     private void MenuAccountOptions_Closed(object sender, RoutedEventArgs e)
     {
         HidePanel(sender, e);
+    }
+
+    // 3D 皮肤预览
+    private void BtnSkin3D_Click(object sender, EventArgs e)
+    {
+        MySkin3D.ShowPreview(Skin.Address);
     }
 
     // 皮肤与披风子菜单

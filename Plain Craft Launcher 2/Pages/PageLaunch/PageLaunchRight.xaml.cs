@@ -66,8 +66,14 @@ public partial class PageLaunchRight : IRefreshable
     /// <summary>
     ///     刷新主页。
     /// </summary>
+    private long _lastRefreshTick;
+
     private void Refresh()
     {
+        // 短时间内重复切回首页时不再重复检查主页更新，避免无意义的卡顿
+        long now = Environment.TickCount64;
+        if (now - _lastRefreshTick < 8000) return;
+        _lastRefreshTick = now;
         ModBase.RunInNewThread(() =>
             {
                 try
@@ -448,6 +454,7 @@ public partial class PageLaunchRight : IRefreshable
     private void ClearCache()
     {
         loadedContentHash = -1;
+        _lastRefreshTick = 0;
         onlineLoader.input = "";
         States.UI.SavedHomepageUrl = "";
         States.UI.SavedHomepageVersion = "";

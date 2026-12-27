@@ -198,7 +198,8 @@ public class ModSetup
 
     public static void ToolDownloadThread(int value)
     {
-        ModNet.NetTaskConnectionLimit = Math.Clamp(value + 1, 1, ModNet.NetTaskConnectionLimitMax);
+        // 实际生效的连接数上限限制为 65，避免过高线程数导致下载时界面卡顿
+        ModNet.NetTaskConnectionLimit = Math.Clamp(value + 1, 1, Math.Min(ModNet.NetTaskConnectionLimitMax, 65));
         DownloadResourceManager.OnConnectionLimitChanged();
     }
 

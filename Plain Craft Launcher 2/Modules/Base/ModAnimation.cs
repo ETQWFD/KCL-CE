@@ -32,7 +32,8 @@ public static partial class ModAnimation
         aniFPSTimer = aniLastTick;
         aniRunning = true; // 标记动画执行开始
 
-        var minFrameGap = 1000d / (Config.System.AnimationFpsLimit + 1) / 2;
+        // 至少间隔 16ms（约 60 FPS），避免高频动画回调占满 UI 线程造成卡顿
+        var minFrameGap = Math.Max(16d, 1000d / (Config.System.AnimationFpsLimit + 1) / 2);
 
 
         ModBase.RunInNewThread(() =>

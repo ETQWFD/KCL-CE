@@ -1,4 +1,4 @@
-using System.Drawing;
+﻿using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
@@ -31,6 +31,7 @@ public partial class MySkin
         MouseLeftButtonDown += PanSkin_MouseLeftButtonDown;
         MouseLeftButtonUp += PanSkin_MouseLeftButtonUp;
         // Handles
+        BtnSkin3D.Click += BtnSkin3D_Click;
         BtnSkinSave.Click += BtnSkinSave_Click;
         BtnSkinSave.Checked += BtnSkinSave_Checked;
         BtnSkinRefresh.Click += RefreshClick;
@@ -90,6 +91,12 @@ public partial class MySkin
         if (!isSkinMouseDown) return;
         isSkinMouseDown = false;
         Click?.Invoke(sender, e);
+    }
+
+    // 3D 皮肤预览
+    public void BtnSkin3D_Click(object sender, RoutedEventArgs e)
+    {
+        MySkin3D.ShowPreview(Address);
     }
 
     // 保存皮肤
