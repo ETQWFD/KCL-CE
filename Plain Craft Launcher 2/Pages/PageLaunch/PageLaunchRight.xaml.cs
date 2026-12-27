@@ -72,7 +72,7 @@ public partial class PageLaunchRight : IRefreshable
     {
         // 短时间内重复切回首页时不再重复检查主页更新，避免无意义的卡顿
         long now = Environment.TickCount64;
-        if (now - _lastRefreshTick < 8000) return;
+        if (_lastRefreshTick != 0 && now - _lastRefreshTick < 8000) return;
         _lastRefreshTick = now;
         ModBase.RunInNewThread(() =>
             {
